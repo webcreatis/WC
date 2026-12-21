@@ -30,7 +30,6 @@ const MenuNavigation = forwardRef<HTMLElement, MenuNavigationPropsTypes>(
           {[
             { href: "/", label: "Home" },
             { href: "/#mentoring-dev", label: "Mentoring Dev" },
-            { href: "/#mentoring-canva", label: "Mentoring Canva" },
             { href: "/kap-numerik", label: "Kap Numerik" },
             {
               href: "/creation-site-internet",
@@ -59,7 +58,7 @@ const MenuNavigation = forwardRef<HTMLElement, MenuNavigationPropsTypes>(
         </ul>
       </nav>
     );
-  }
+  },
 );
 
 MenuNavigation.displayName = "MenuNavigation";
