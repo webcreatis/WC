@@ -177,6 +177,31 @@ html {
 
 .bg-site-envergure > * {
   position: relative;
+  z-index: 1;
+}
+
+.bg-site-electrile {
+  position: relative;
+}
+
+.bg-site-electrile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/site-electrile.webp");
+  background-size: cover;
+  background-position: top;
+  transition: opacity 0.3s ease;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.bg-site-electrile:hover::before {
+  opacity: 0.1;
+}
+
+.bg-site-electrile > * {
+  position: relative;
   z-index: 1; /* Le contenu reste au-dessus */
 }
 

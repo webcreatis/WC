@@ -1,6 +1,6 @@
 "use client";
 
-import { AtSign, Github, Instagram, Linkedin, Phone } from "lucide-react";
+import { AtSign, Instagram, Linkedin, Phone, Youtube } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import copyrightIcon from "../assets/images/icon-copyrights.webp";
@@ -44,35 +44,35 @@ export default function Footer() {
                   link="https://www.linkedin.com/in/patrick-perroudon/"
                 />
                 <CardFooter
-                  icon={<Github size="1.25rem" />}
-                  texte="Github"
-                  link="https://github.com/webcreatis"
+                  icon={<Youtube size="1.25rem" />}
+                  texte="Fan2Cinoche"
+                  link="https://www.youtube.com/@Fan2Cinoche"
                 />
                 <CardFooter
                   icon={<Phone size="1.25rem" />}
                   texte="Phone"
-                  link="tel:0693514439"
+                  link="tel:+33744916379"
                 />
               </div>
             </div>
-            <div className="w-full flex h-[250px] items-center row-span-2 overflow-hidden mt-5 border-solid border-[1px] border-[#3f3f46] rounded-xl gradient-border xs:justify-center">
-              <div className="w-1/2 h-1/2 flex items-center justify-center border-solid border-r-[1px] border-white xs:w-[120px] laptop:w-1/2">
+            <div className="w-full flex items-stretch row-span-2 overflow-hidden mt-5 border-solid border-[1px] border-[#3f3f46] rounded-xl gradient-border xs:flex-col laptop:flex-row">
+              <div className="flex items-center justify-center border-solid border-b-[1px] laptop:border-b-0 laptop:border-r-[1px] border-[#3f3f46] p-8 xs:py-6 laptop:w-[220px] laptop:shrink-0">
                 <Image
                   src={copyrightIcon}
                   alt={`icon du copyright`}
-                  className="hover:scale-110 object-cover"
-                  width={150}
+                  className="hover:scale-110 transition-transform duration-300 object-cover"
+                  width={120}
                   placeholder="blur"
                 />
               </div>
-              <div className="w-1/2 flex flex-col justify-center items-center xs:items-start xs:pl-5 gap-2">
-                <span className="text-white font-raleway text-sm laptop:text-base p-2 w-full">
-                  {currentYear} Webcreatis | Ile de La Réunion
+              <div className="flex flex-col justify-center items-center flex-1 py-6 px-6 gap-1 text-center">
+                <span className="text-white/50 font-raleway text-xs uppercase tracking-widest pb-3">
+                  © {currentYear} Webcreatis · Ile de La Réunion
                 </span>
                 <Link
                   href="/mentions-legales"
                   data-link="link"
-                  className="text-white buttonAction font-raleway text-sm laptop:text-base p-2 w-full flex h-12 items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
+                  className="text-white buttonAction font-raleway text-sm laptop:text-base py-2.5 rounded-md hover:bg-white/5 hover:pl-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
                   aria-label={`Allez sur la page des mentions légales de webcreatis`}
                 >
                   Mentions légales
@@ -80,7 +80,7 @@ export default function Footer() {
                 <Link
                   href="/politique-de-confidentialite"
                   data-link="link"
-                  className="text-white buttonAction font-raleway text-sm laptop:text-base p-2 w-full flex h-12 items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
+                  className="text-white buttonAction font-raleway text-sm laptop:text-base py-2.5 rounded-md hover:bg-white/5 hover:pl-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
                   aria-label={`Allez sur la page de la politique de confidentialité de webcreatis`}
                 >
                   Politique de confidentialité
@@ -88,27 +88,11 @@ export default function Footer() {
                 <Link
                   href="/plan-de-site"
                   data-link="link"
-                  className="text-white buttonAction font-raleway text-sm laptop:text-base p-2 w-full flex h-12 items-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
+                  className="text-white buttonAction font-raleway text-sm laptop:text-base py-2.5 rounded-md hover:bg-white/5 hover:pl-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-corail"
                   aria-label={`Allez sur la page du plan de site de webcreatis`}
                 >
                   Plan de site
                 </Link>
-                {/* <div className="flex justify-center items-center">
-                  <Link
-                    href="/"
-                    className="text-white buttonAction"
-                    data-link="link"
-                    aria-label={`Retour en haut de la page`}
-                  >
-                    <Image
-                      src={webcreatisLogo}
-                      alt={`logo du site webcreatis`}
-                      className="object-cover"
-                      width={120}
-                      placeholder="blur"
-                    />
-                  </Link>
-                </div> */}
               </div>
             </div>
             <div className="flex w-full place-items-center h-[100px] border-solid border-[1px] border-[#3f3f46] rounded-xl mt-5">
@@ -137,30 +121,28 @@ export default function Footer() {
             </div>
           </div>
           <div className="text-5xl text-black rounded-lg py-1 row-span-2">
-            <div className="w-full h-full row-span-2 border-[1px] border-[#3f3f46] rounded-xl overflow-hidden bg-site-envergure">
+            <div className="w-full h-full row-span-2 border-[1px] border-[#3f3f46] rounded-xl overflow-hidden bg-site-electrile">
               <div className="flex w-full items-center justify-between uppercase p-5 backdrop-opacity-10 backdrop-invert bg-black/95">
                 <div className="font-raleway text-xl text-white"> Latest </div>
                 <span className="font-raleway text-xl text-white"> #Work </span>
               </div>
               <div className="flex flex-col justify-center items-start p-5 mt-16">
                 <div className="mb-2 text-2xl font-bold text-white font-jaapokki">
-                  Création site internet - Envergure
+                  Electr&apos;île — Mobilité électrique à la Réunion
                 </div>
                 <div className="mb-4 text-white font-raleway">
-                  {" "}
-                  Chez WebCreatis, nous donnons vie à vos idées sur le web. 🌐
-                  Avec Envergure.re, nous avons conçu un site moderne, au design
-                  soigné et aux fonctionnalités adaptées, avec une bonne dose de
-                  passion. Vous avez les rêves, on a les pixels ! 🚀
+                  Scooters, motos électriques et bornes de recharge : on a conçu
+                  la vitrine digitale d&apos;Electr&apos;île pour électrifier la
+                  Réunion. Un site moderne, rapide et pensé pour convertir.
                 </div>
               </div>
               <div className="p-5">
                 <Button
-                  text="View Project"
+                  text="Voir le site"
                   bg="bg-green"
                   color="text-black"
                   onClick={() =>
-                    (window.location.href = "https://www.envergure.re/")
+                    (window.location.href = "https://www.electrile.re/")
                   }
                 />
               </div>
