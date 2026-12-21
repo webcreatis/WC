@@ -116,7 +116,7 @@ const CanvasTrail = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="hidden md:flex md:absolute md:top-0 md:left-0 md:w-full md:h-screen"
+      className="hidden md:flex md:absolute md:top-0 md:left-0 md:w-full md:h-screen md:z-20 pointer-events-none"
     ></canvas>
   );
 };

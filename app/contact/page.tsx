@@ -45,8 +45,8 @@ export default function ContactPage() {
           />
           <ContactCard
             title="Patrick - site internet"
-            link="tel:+262693514439"
-            textLink="06 93 51 44 39"
+            link="tel:+33744916379"
+            textLink="07 44 91 63 79"
             icon={<Phone color="#ffb29b" />}
           />
           <ContactCard

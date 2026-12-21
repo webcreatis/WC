@@ -18,59 +18,44 @@ export default function CustomCursor() {
   }, []);
 
   useEffect(() => {
-    // On récupére l'ensemble des cards services
     const boxes = document.querySelectorAll(".box");
-    const links = document.querySelectorAll(".buttonAction");
     const cursorIcon = cursorRef.current?.querySelector(".arrow-cursor");
+    const cursor = cursorRef.current;
 
     const showCursorIcon = () => {
-      if (cursorIcon) {
-        cursorIcon.classList.add("visible");
-      }
+      if (cursorIcon) cursorIcon.classList.add("visible");
+      if (cursor) cursor.classList.add("cursor-hover");
     };
 
     const hideCursorIcon = () => {
-      if (cursorIcon) {
-        cursorIcon.classList.remove("visible");
-      }
+      if (cursorIcon) cursorIcon.classList.remove("visible");
+      if (cursor) cursor.classList.remove("cursor-hover");
     };
 
-    links.forEach((button) => {
-      const attributeButton = button.getAttribute("data-link");
+    const handleMouseOver = (e: Event) => {
+      const target = e.target as HTMLElement;
+      const interactive = target.closest(
+        "a[href], button, .buttonAction, [role='button']"
+      );
+      if (interactive) showCursorIcon();
+    };
 
-      button.addEventListener("mouseover", () => {
-        showCursorIcon();
-        // on se branche au cursor via sa reference
-        const cursor = cursorRef.current;
-        if (attributeButton && cursor) {
-          cursor.style.transform = "scale(2)";
-        }
-      });
+    const handleMouseOut = (e: Event) => {
+      const target = e.target as HTMLElement;
+      const interactive = target.closest(
+        "a[href], button, .buttonAction, [role='button']"
+      );
+      if (interactive) hideCursorIcon();
+    };
 
-      button.addEventListener("mouseout", () => {
-        hideCursorIcon();
-        // on se branche au cursor via sa reference
-        const cursor = cursorRef.current;
+    document.addEventListener("mouseover", handleMouseOver);
+    document.addEventListener("mouseout", handleMouseOut);
 
-        if (attributeButton && cursor) cursor.style.transform = "none";
-      });
-    });
-
-    // On boucle dessus pour ajouter un événement au passage de la souris
     boxes.forEach((elem) => {
-      // Mouse enter
       elem.addEventListener("mouseenter", function () {
-        // On récupére l'élément qui posséde l'attribue "data-image"
         const att = elem.getAttribute("data-image");
-
-        // on se branche au cursor via sa reference
-        const cursor = cursorRef.current;
-
-        // On affiche les images des services si cursor n'est pas nul
         if (cursor) {
-          // On ajoute la class "cursorGrow"
           cursor.classList.add("cursorGrow");
-          // on ajoute un bg image
           cursor.style.background = `url(${att})`;
           cursor.style.backgroundPosition = "center";
           cursor.style.backgroundSize = "contain";
@@ -79,10 +64,7 @@ export default function CustomCursor() {
         }
       });
 
-      // Mouse Out
       elem.addEventListener("mouseout", function () {
-        // On récupére le cursor
-        const cursor = cursorRef.current;
         if (cursor) {
           cursor.classList.remove("cursorGrow");
           cursor.style.background = "#18181B";
@@ -93,8 +75,9 @@ export default function CustomCursor() {
 
     window.addEventListener("mousemove", cursorPosition);
 
-    // Cleanup des événements pour éviter les fuites de mémoire
     return () => {
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.removeEventListener("mouseout", handleMouseOut);
       boxes.forEach((elem) => {
         elem.removeEventListener("mouseenter", () => {});
         elem.removeEventListener("mouseout", () => {});
@@ -109,7 +92,7 @@ export default function CustomCursor() {
       className="cursor flex justify-center items-center w-[30px] h-[30px] rounded-full bg-black border-2 border-solid border-corail fixed pointer-events-none bg-contain bg-center z-[9999] transition-transform duration-500 ease-in-out"
     >
       <p className="arrow-cursor">
-        <MoveRight color="#e4e6ef" size={10} />
+        <MoveRight color="#7BE0AD" size={16} />
       </p>
     </div>
   );

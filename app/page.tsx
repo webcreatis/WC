@@ -4,7 +4,6 @@ import AuditSection from "./components/AuditSection";
 import ClientSection from "./components/ClientSection";
 import HeroSection from "./components/HeroSection";
 import Mentoring from "./components/Mentoring";
-import MentoringCanva from "./components/MentoringCanva";
 import MethodSection from "./components/MethodSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ServicesSection from "./components/ServicesSection";
@@ -92,9 +91,10 @@ export default function Home() {
       <CanvasTrail />
       <main>
         <HeroSection />
-        <Mentoring />
-        <MentoringCanva />
         <WorksSection />
+        <Mentoring />
+        {/* <MentoringCanva /> */}
+
         <ServicesSection />
         <AboutSection />
         <MethodSection />

@@ -58,6 +58,9 @@ html {
 .cursor {
   transition: scale 300ms;
 }
+.cursor-hover {
+  scale: 1.15;
+}
 .cursorGrow {
   scale: 8;
   width: 150px;
