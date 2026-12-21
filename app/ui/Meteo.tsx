@@ -8,9 +8,8 @@ export default function Meteo() {
   const [temperature, setTemperature] = useState<number | null>(null);
   const [weatherCode, setWeatherCode] = useState<number | null>(null);
   const [weatherCodeNight, setWeatherCodeNight] = useState<number | null>(null);
-  const apiWeatherKey = process.env.NEXT_PUBLIC_WEATHER;
-
   useEffect(() => {
+    const apiWeatherKey = process.env.NEXT_PUBLIC_WEATHER;
     const weatherInfos = async (apiKey: string | undefined) => {
       if (!apiKey) {
         console.error("La clé API n'est pas définie.");
